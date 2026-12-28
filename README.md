@@ -4,6 +4,8 @@
 
 Show your own fixed price in the visitor's currency, on any static site. **[Live demo](https://mustashar-dz.github.io/geo-price/)**
 
+![One price shown in dollars, dinars, euros and riyals](preview.webp)
+
 - **Your prices, not a conversion.** You write each amount, so it stays round and stable.
 - **No redirect.** Every visitor and every search engine gets the same page.
 - **The visitor decides.** A choice made in the selector is remembered and always wins.
