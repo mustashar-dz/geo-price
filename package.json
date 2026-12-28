@@ -1,0 +1,13 @@
+{
+  "name": "geo-price",
+  "version": "1.0.0",
+  "description": "Show your own fixed price in the visitor's currency, without redirecting anyone",
+  "type": "module",
+  "main": "geo-price.js",
+  "files": ["geo-price.js"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["currency", "pricing", "geolocation", "i18n", "static-site", "dzd", "sar"],
+  "author": "Mustashar (https://mustashar.org)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/mustashar-dz/geo-price.git" }
+}

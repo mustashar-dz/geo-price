@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>geo-price demo</title>
+<meta name="description" content="Your own fixed prices, in the visitor's currency">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#20211c;font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(28px,7vw,88px) 20px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;max-width:16ch;font-weight:600}
+.lead{max-width:56ch;color:#5a5b51;margin:0 0 30px}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}
+select,button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #20211c;border-radius:6px;background:#fff;color:inherit;cursor:pointer}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.plans li{background:#fff;border-radius:8px;padding:24px}.plans h2{font-size:1.05rem;margin:0;font-weight:500}.price{font-size:2rem;font-weight:600;letter-spacing:-.02em;margin:26px 0 4px}.plans small{color:#5a5b51}
+.plans li:nth-child(2){background:#23407a;color:#fff}.plans li:nth-child(2) small{color:#cdd8f0}a{color:#23407a}
+</style>
+</head>
+<body>
+<main>
+  <h1>One page, your price in each currency</h1>
+  <p class="lead">You set each amount yourself, so prices stay round and never move with the exchange rate. Nobody is redirected, and the visitor can switch at any time.</p>
+  <div class="bar"><label for="cur">Currency</label><select id="cur" data-currency></select><span>See it from</span>
+    <button type="button" data-try="DZ">Algeria</button><button type="button" data-try="SA">Saudi Arabia</button><button type="button" data-try="FR">France</button></div>
+  <ul class="plans">
+    <li><h2>Starter</h2><p class="price" data-prices='{"USD":49,"EUR":45,"SAR":190,"DZD":6900}'>$49</p><small>One page</small></li>
+    <li><h2>Shop</h2><p class="price" data-prices='{"USD":149,"EUR":139,"SAR":560,"DZD":19900}'>$149</p><small>Up to 50 products</small></li>
+    <li><h2>Company</h2><p class="price" data-prices='{"USD":299,"EUR":279,"SAR":1120,"DZD":39900}'>$299</p><small>Several languages</small></li>
+  </ul>
+  <p style="margin-top:28px"><a href="https://github.com/mustashar-dz/geo-price">Code on GitHub</a></p>
+</main>
+<script type="module">
+import { currencyFor, geoPrice } from './geo-price.js'
+const prices = await geoPrice({ fallback: 'USD' })
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => prices.choose(currencyFor(b.dataset.try, prices.offered, 'USD'))))
+</script>
+</body>
+</html>
